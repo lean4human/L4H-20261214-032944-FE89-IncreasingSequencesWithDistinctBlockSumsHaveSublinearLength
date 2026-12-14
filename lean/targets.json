@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "143982cedf7ba3cdf8ae7c6c9c3981a8c5fc38c0ca9c0d5f46d6f69223b10bfd",
-      "source": {
-        "revision": "c95ed33b34659980be742dcaab2e6bbbd6aa5c53",
-        "path": "README.md",
-        "sha256": "fcf56247317946ae337bc88146b29a8101ed9ddeba37e079c93f96579cd8443b",
-        "authors": [
-          "Paul Erdős",
-          "Egbert Harzheim"
-        ],
-        "locator": "Section 6, printed page 58, question on whether the maximal length is sublinear",
-        "prior_credit": "Question posed by Paul Erdős and Egbert Harzheim, as recorded by Paul Erdős and Ronald L. Graham in their 1980 monograph."
-      },
       "reading": {
         "en": {
           "statement": "For each positive integer $n$, let $f(n)$ be the maximum length of a strictly increasing sequence of integers from $1$ to $n$ whose nonempty consecutive block sums are pairwise distinct. Must $f(n)=o(n)$ as $n\\to\\infty$?",
@@ -36,7 +23,44 @@
           "title": "连续段和互异的严格递增序列的最大长度是否次线性增长（Erdős 问题 357）",
           "value": "该命题刻画在上界任意大时，连续段和互异的严格递增序列能否仍占可用整数的固定正比例。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "k 为零时仅有空块。k 为一时正项和与空和相异。n 为零只允许零长度。改变 n 为零处的值对 atTop 无影响。",
+        "correspondence": {
+          "conclusion": "在自然数趋于无穷大的滤子上，最大长度转为实数后是 n 的小 o。每个正实数 ε 都有一个统一阈值，阈值以后的所有可行长度均至多为 εn。",
+          "correspondence": "Fin k 的零基索引加一得到原文下标。每个非空序凸有限集由其最小和最大元素唯一决定。Lean 额外涵盖的空块求和为零，所有非空块之和为正。",
+          "definitions": "对每个自然数 n，取存在合格序列的自然数长度集合的上确界。空序列使集合非空，严格递增的正整数项都在一至 n 内，故集合上界为 n，上确界可取到。",
+          "hypotheses": "项值为整数，端点范围包括单项段。严格递增由 StrictMono 表示。连续块对应 Fin k 上的非空序凸有限集，InjOn 使不同块的整数和互异。",
+          "reviewer": "site-review-0C4UZIdrGp3qlGEn-Z8oa8O-qO5a3lF5rFyVYYMpu58",
+          "scope": "肯定方向给出全体可行序列统一的次线性上界。否定方向给出一个固定正比例和任意大的 n 上达到该比例的可行序列。精确增长量级、放宽条件、最小遗漏和与倒数和是同页及续页的其他问题。",
+          "source_statement": "1980 年专著第 6 节印本第 58 页在给出严格递增和连续段和互异的条件后问 “Must we have k = o(n)?”。登记对象为这一个可以判断真假的问题。"
+        },
+        "dependencies": "冻结声明只导入 Mathlib，使用有限全序、整数和、自然数上确界与小 o。固定 Formal Conjectures 给出同一命题的陈述，本站验收以原题仓和固定提交的正式检查及回执为准。",
+        "domains": "n 和 k 属于自然数，项取整数，段和在整数中计算。Asymptotics.IsLittleO 比较定义在自然数上的实值函数。",
+        "evidence": {
+          "audit_sha256": "c7c67fe8fab758a44564743a9ce20f38af2b176026bdf313c5c001ac67825753",
+          "owner_pull_request": 1,
+          "proposal_sha256": "727414c69ced0161ae16521da9ac28f4a788a1e5a9ff75add215f564e0e80c0f"
+        },
+        "nonvacuity": "对每个正整数 n，单项序列取值一即可，所以最大长度至少为一。每个可行长度都不超过 n，因此不存在无上界而使 sSup 退回默认值的情形。",
+        "preparer": "site-publication-c95ed33b34659980be742dcaab2e6bbbd6aa5c53",
+        "reviewer": "site-review-0C4UZIdrGp3qlGEn-Z8oa8O-qO5a3lF5rFyVYYMpu58",
+        "source_sha256": "fcf56247317946ae337bc88146b29a8101ed9ddeba37e079c93f96579cd8443b",
+        "target_digest": "143982cedf7ba3cdf8ae7c6c9c3981a8c5fc38c0ca9c0d5f46d6f69223b10bfd"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Egbert Harzheim"
+        ],
+        "locator": "Section 6, printed page 58, question on whether the maximal length is sublinear",
+        "path": "README.md",
+        "prior_credit": "Question posed by Paul Erdős and Egbert Harzheim, as recorded by Paul Erdős and Ronald L. Graham in their 1980 monograph.",
+        "revision": "c95ed33b34659980be742dcaab2e6bbbd6aa5c53",
+        "sha256": "fcf56247317946ae337bc88146b29a8101ed9ddeba37e079c93f96579cd8443b"
+      },
+      "state": "ready",
+      "target_digest": "143982cedf7ba3cdf8ae7c6c9c3981a8c5fc38c0ca9c0d5f46d6f69223b10bfd"
     }
   }
 }
