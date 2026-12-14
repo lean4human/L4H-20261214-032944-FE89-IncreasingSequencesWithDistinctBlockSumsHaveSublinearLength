@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "单项序列满足严格单调，值一和 n 都可取。n 为零时整数闭区间为空，任何正长度均不可行。",
+      "clause": "admissible-sequences",
+      "conclusion": "值域包含和严格递增两个条件确切刻画原文中的取值上下界与严格顺序，并共同推出长度至多 n。",
+      "definitions": "原文的一基索引 i 对应 Fin k 中的 i 减一，函数值域为整数，闭区间的两个端点都可取。",
+      "dependencies": "Fin k 自带有限全序，StrictMono 对该序与整数序求值，Set.range 和闭区间检查所有项。",
+      "hypotheses": "对每个索引 i 有一至 n 的整数取值。任取 i 小于 j，StrictMono 要求 a i 小于 a j。",
+      "nonvacuity": "当 n 至少为一时，常值一的单项序列满足所有项值和顺序条件，也满足连续段和互异。",
+      "quantifiers": "固定每个 n 和候选长度 k 后，存在一个函数 a。区间条件适用于每项，严格递增条件适用于每对顺序索引。",
+      "scope_and_credit": "对应 Erdős 与 Graham 专著第 58 页给 Erdős 与 Harzheim 提问列出的严格递增和正整数范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "左右端点相等给单项段，首末端点给整段。额外空集的和为零，每个非空块因各项为正而和为正。",
+      "clause": "consecutive-blocks",
+      "conclusion": "原文端点对与 Lean 非空序凸有限集一一对应，并且对应的块和使用相同项与同一加法。",
+      "definitions": "序凸意味着包含两点之间的所有索引。非空时用最小和最大索引取回唯一闭块，有限集求和即对这段各项求和。",
+      "dependencies": "Fin 的全序保证非空有限集有两端点，OrdConnected 将端点之间的元素收入块，Finset.sum 在整数中求和。",
+      "hypotheses": "索引集是 Fin k 的全序。块的范围限制来自索引类型，连续性来自 OrdConnected。",
+      "nonvacuity": "每个正长度都至少有一个单点序凸块，连续块域确实包含原题要计入的最短区间。",
+      "quantifiers": "原文遍历所有满足一至 k 且左端点不超过右端点的端点对。Lean 在有限索引集上遍历所有序凸有限集。",
+      "scope_and_credit": "匹配印本第 58 页的连续块求和，Formal Conjectures 第 34–35 行用同一序凸域表达。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "比较覆盖同长度、不同长度、重叠及不重叠的块。空块的零和与非空块不碰撞，各单项块也参与比较。",
+      "clause": "distinct-block-sums",
+      "conclusion": "两个不同的非空连续块发生和碰撞时，Lean 与题面同时排除该序列。双方的互异条件等价。",
+      "definitions": "InjOn 只在序凸块域比较求和函数。把非空块的最小和最大索引加一即可读出题面的端点对。",
+      "dependencies": "Finset.sum 计算每个块上的整数和。Set.InjOn 比较块而非和的集合大小，依赖正性处理空块。",
+      "hypotheses": "同一个严格递增正整数序列用于比较所有块和。各项的正性还使非空块的和严格大于零。",
+      "nonvacuity": "例如一、二、三在 n 等于三时满足取值与递增条件，但一加二与单项三碰撞，因而互异条件有独立约束作用。",
+      "quantifiers": "固定同一个 a 后，对块域中任意 J 和 K，若二者求和相等便有 J 等于 K。这等价于任意不同端点对的和互异。",
+      "scope_and_credit": "对应原文 “all sums of consecutive blocks … are distinct”。Beker 的定理 1.2 允许不同块的和重合并只对不同和的个数给出下界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零长度总有空函数见证。正 n 时一可达，因此加入空序列不改变原文所求最大值。n 为零时上确界就是零。",
+      "clause": "maximum-length",
+      "conclusion": "所有见证序列的长度均不超过 f n，而且某个见证达到 f n，故自然语言的最大长度与 Lean 数值一致。",
+      "definitions": "sSup 取自然数长度集合的上确界。长度集合非空且被 n 有界，因而其上确界就是有见证的最大值。",
+      "dependencies": "使用自然数的有界非空集合上确界及有限整数区间基数。完整 let 表达式展开了 Formal Conjectures 的 f 与 HasDistinctSums。",
+      "hypotheses": "值域包含、严格递增与块和单射同时作用于 a。有限范围与严格递增给出从 k 个索引到 n 个整数的注入。",
+      "nonvacuity": "对任意正 n，取只有一项且项值为一的序列可使 k 等于一，排除了因候选集为空而导致的默认结果。",
+      "quantifiers": "每个 n 各自取最大值。对每个自然数 k，存在满足三项条件的同一个序列 a 时才把 k 纳入取上确界的集合。",
+      "scope_and_credit": "这是原问以最大长度表达的统一版本。广义增长量级对应同一页的另一个提问，固定文件第 48–107 行列出若干待填答案函数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 为零不参与最终尾部比值。单个 n 的较长序列只影响有限观察，否证所需的是无界的 n。",
+      "clause": "sublinear-growth",
+      "conclusion": "wishpool_solution 证明 P 时原问为是。wishpool_disproof 证明 ¬P 时存在某个固定 ε 大于零，使任意阈值后仍有 n 和合格序列满足 k 大于 εn，原问为否。",
+      "definitions": "IsLittleO atTop 的最终范数不等式在正 n 上等于最大长度与 n 的实数比值趋于零，两项实数强制转换保留自然数的非负性。",
+      "dependencies": "使用 Mathlib 的 Filter.atTop、Asymptotics.IsLittleO 与自然数到实数的转换。上游 Part i 的 sorry 仅提供声明坐标，本站证明方向以正式验证回执认定。",
+      "hypotheses": "对 f 的三个可行性约束已写入局部定义。尾部量词允许 n 随趋于无穷的过程变化，各 n 的见证可独立选取。",
+      "nonvacuity": "最大长度对每个正 n 已定义且为正，通用界 f(n) 至多 n 仍容许正比例，因而原问要求更强的渐近结论。",
+      "quantifiers": "对每个实数 ε 大于零，存在自然数 N，使所有 n 至少为 N 时 f(n) 至多为 εn。N 可依赖 ε，适用于同一尾部的所有可行序列。",
+      "scope_and_credit": "回答 1980 年原书 “Must we have k = o(n)?”。外部固定 Lean 部分结果 f357_cubeCeil_bound 给出的上界仍含二分之一倍 n 的主项。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "727414c69ced0161ae16521da9ac28f4a788a1e5a9ff75add215f564e0e80c0f",
+  "repository": "lean4human/L4H-20261214-032944-FE89-IncreasingSequencesWithDistinctBlockSumsHaveSublinearLength",
+  "reviewer_operation": "site-review-0C4UZIdrGp3qlGEn-Z8oa8O-qO5a3lF5rFyVYYMpu58",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "核读 1980 年第 28 卷印本第 58 页及续页，确认原书先给出有界严格递增整数序列与全部连续块和互异的设定，再归功于 Erdős 和 Harzheim 并明问 “Must we have k = o(n)?”。对固定 n，全体合格长度有真实且可取到的最大值，所以对所有序列的一致次线性问题恰等价于冻结命题。证明或否证均足以回答这一原问。相邻的求增长量级、放宽条件、最小未表示整数、有限倒数和一致有界性，以及索引所列的无限序列问题各有其量词和验收对象。",
+  "source_digest": "fcf56247317946ae337bc88146b29a8101ed9ddeba37e079c93f96579cd8443b",
+  "target_id": "proposition"
+}
