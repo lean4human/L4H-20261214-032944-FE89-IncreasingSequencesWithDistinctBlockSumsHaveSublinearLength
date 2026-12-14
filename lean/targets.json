@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "143982cedf7ba3cdf8ae7c6c9c3981a8c5fc38c0ca9c0d5f46d6f69223b10bfd",
       "source": {
-        "revision": "1b9f9764987270342fc715ae9709f24ce58b4bd9",
+        "revision": "c95ed33b34659980be742dcaab2e6bbbd6aa5c53",
         "path": "README.md",
-        "sha256": "1f482f3351829be5e88dd4350952d7f35fbea6ce47128523226f7115fb225b84",
+        "sha256": "fcf56247317946ae337bc88146b29a8101ed9ddeba37e079c93f96579cd8443b",
         "authors": [
           "Paul Erdős",
           "Egbert Harzheim"
