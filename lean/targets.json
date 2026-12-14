@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-032944-FE89-IncreasingSequencesWithDistinctBlockSumsHaveSublinearLength",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "143982cedf7ba3cdf8ae7c6c9c3981a8c5fc38c0ca9c0d5f46d6f69223b10bfd",
+      "source": {
+        "revision": "1b9f9764987270342fc715ae9709f24ce58b4bd9",
+        "path": "README.md",
+        "sha256": "1f482f3351829be5e88dd4350952d7f35fbea6ce47128523226f7115fb225b84",
+        "authors": [
+          "Paul Erdős",
+          "Egbert Harzheim"
+        ],
+        "locator": "Section 6, printed page 58, question on whether the maximal length is sublinear",
+        "prior_credit": "Question posed by Paul Erdős and Egbert Harzheim, as recorded by Paul Erdős and Ronald L. Graham in their 1980 monograph."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $f(n)$ be the maximum length of a strictly increasing sequence of integers from $1$ to $n$ whose nonempty consecutive block sums are pairwise distinct. Must $f(n)=o(n)$ as $n\\to\\infty$?",
+          "title": "Is the Maximum Length of Strictly Increasing Sequences with Distinct Consecutive Sums Sublinear? (Erdős Problem 357)",
+          "value": "The target tests whether an increasing sequence with distinct consecutive sums can retain a positive fraction of the available integers along arbitrarily large bounds."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，设 $f(n)$ 为满足以下条件的序列的最大长度。序列的各项都是从 $1$ 到 $n$ 的整数，严格递增，且任意两个不同的非空连续段的和互异。问当 $n\\to\\infty$ 时，是否必有 $f(n)=o(n)$？",
+          "title": "连续段和互异的严格递增序列的最大长度是否次线性增长（Erdős 问题 357）",
+          "value": "该命题刻画在上界任意大时，连续段和互异的严格递增序列能否仍占可用整数的固定正比例。"
+        }
+      }
+    }
+  }
 }
